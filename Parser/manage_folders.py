@@ -1,9 +1,10 @@
 import os, shutil
 
+from decouple import config
 
 class FolderManager:
     def __init__(self, id_chat: int):
-        self.chat_folder = f"{os.getcwd()}\\Data_for_parser\\{id_chat}"
+        self.chat_folder = f"{config('FILE_PATH')}\\Data_for_parser\\{id_chat}"
         
     def create_workspace(self) -> None:    
         if os.path.isdir(self.chat_folder):
